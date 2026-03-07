@@ -81,6 +81,7 @@ export default function useFormData<F, V extends F>({
     ) => {
         return () => {
             setFormData((prevData) => {
+                console.log("Validation happening")
                 const error: FieldError =
                     prevData[field].validate() ||
                     (isFieldMissing(field, prevData, optionalFields) &&

@@ -102,6 +102,8 @@ export interface GameFormData {
     interestRating: FieldData<number | null>;
     comment: FieldData<string | null>;
     logFile: FieldData<File | null>;
+    freePassword: FieldData<string | null>;
+    shadowPassword: FieldData<string | null>;
 }
 
 export type ValidGameFormData = {

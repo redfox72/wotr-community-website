@@ -566,29 +566,53 @@ function GameReportForm({
                 />
             </FormElement>
             {!report && (
-                <FormElement
-                    error={formData.logFile.error}
-                    label={
-                        "Game log (mandatory for rank 30 and higher, or for tournament and league games):"
-                    }
-                >
-                    <FileUpload
-                        value={formData.logFile.value}
-                        id="game-log-upload"
-                        constraintText={`Max ${MAX_GAME_LOG_SIZE_MB} MB`}
-                        validate={validateField("logFile")}
-                        onChange={handleInputChange(
-                            "logFile",
-                            (file: File | null) => {
-                                return file
-                                    ? file.size <= MAX_GAME_LOG_SIZE_BYTES
-                                        ? null
-                                        : "File too large"
-                                    : null;
-                            },
-                        )}
-                    />
-                </FormElement>
+                <>
+                    <FormElement
+                        error={formData.logFile.error}
+                        label={
+                            "Game log (mandatory for rank 30 and higher, or for tournament and league games):"
+                        }
+                    >
+                        <FileUpload
+                            value={formData.logFile.value}
+                            id="game-log-upload"
+                            constraintText={`Max ${MAX_GAME_LOG_SIZE_MB} MB`}
+                            validate={validateField("logFile")}
+                            onChange={handleInputChange(
+                                "logFile",
+                                (file: File | null) => {
+                                    return file
+                                        ? file.size <= MAX_GAME_LOG_SIZE_BYTES
+                                            ? null
+                                            : "File too large"
+                                        : null;
+                                },
+                            )}
+                        />
+                    </FormElement>
+                    <FormElement
+                        error={formData.freePassword.error}
+                        label={"Free players password (mandatory for rank 30 and higher, or for tournament and league games):"}
+                    >
+                        <TextInput 
+                            value={formData.freePassword.value || ""}
+                            placeholder=""
+                            onChange={handleInputChange("freePassword")}
+                            validate={validateField("freePassword")}
+                        />
+                    </FormElement>
+                    <FormElement
+                        error={formData.shadowPassword.error}
+                        label={"Shadow players password (mandatory for rank 30 and higher, or for tournament and league games):"}
+                    >
+                        <TextInput 
+                            value={formData.shadowPassword.value || ""}
+                            placeholder=""
+                            onChange={handleInputChange("shadowPassword")}
+                            validate={validateField("shadowPassword")}
+                        />
+                    </FormElement>
+                </>
             )}
             {errorOnSubmit && <ErrorDisplay message={errorOnSubmit} />}
             <Box
@@ -668,6 +692,8 @@ function toPayload(formData: ValidGameFormData): GameReportPayload | FormData {
             strongholds: formData.strongholds.value,
             interestRating: formData.interestRating.value,
             comment: formData.comment.value,
+            freePassword: formData.freePassword.value,
+            shadowPassword: formData.shadowPassword.value,
         },
     };
     return typeof formData.rid.value === "number"

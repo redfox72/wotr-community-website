@@ -96,6 +96,13 @@ export default function getInitialFormData(
          * Will always initialize to null.
          */
         logFile: initializeToDefaults(null),
+
+        /**
+         * Because editing log files is not implemented we will always need to re-input passwords for games/
+         * pull from the log file if it gets uploaded later.
+         */
+        freePassword: initializeToDefaults(null),
+        shadowPassword: initializeToDefaults(null),
     };
 }
 

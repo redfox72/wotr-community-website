@@ -68,6 +68,8 @@ export const optionalPayloadFields = [
     "aragornTurn",
     "strongholds",
     "comment",
+    "freePassword",
+    "shadowPassword",
 ] as const;
 
 export const optionalFields = [
